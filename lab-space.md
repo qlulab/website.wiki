@@ -1,6 +1,6 @@
 ## book lab meeting room 
 
-There are several meeting rooms at MPL that you can book via the [Resource Booker](https://booking.cityu.edu.hk/app/booking-types): 20D3 is the closest one. Book other rooms if 20D3 is being booked. 
+There are several meeting rooms at MPL that you can book via the [Resource Booker](https://booking.cityu.edu.hk/app/booking-types): 20D3 is the closest one. Book other rooms if 20D3 is not available. 
 
 
 ## gym 
