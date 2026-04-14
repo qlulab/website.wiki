@@ -1,6 +1,3 @@
-## Pavlovia 
-### [Cloudflare Turnstile CAPTCHA Setup](Cloudflare-Turnstile-CAPTCHA-Setup)
-
 ## Pavlovia
 ### Cloudflare Turnstile CAPTCHA Setup
 
