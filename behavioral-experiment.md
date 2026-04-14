@@ -1,13 +1,14 @@
 ## Pavlovia
+
 ### Cloudflare Turnstile CAPTCHA Setup
 
 > This guide will explain how to add Cloudflare Turnstile bot detection to a jsPsych experiment.
 
 ---
 
-#### How It Works
+**How It Works**
 
-Turnstile has three  parts:
+Turnstile has three parts:
 
 1. **Cloudflare Dashboard**: Where you register and get a Site Key (goes in your HTML)
 2. **Cloudflare Worker**: A small server script that uses a Secret Key to verify the participant's token
@@ -33,7 +34,7 @@ Verification passed → Experiment continues
 
 ---
 
-#### Step 1: Create a Cloudflare Account
+**Step 1: Create a Cloudflare Account**
 
 1. Go to https://dash.cloudflare.com/sign-up
 2. Enter your email and password, sign up
@@ -41,7 +42,7 @@ Verification passed → Experiment continues
 
 ---
 
-#### Step 2: Create a Turnstile Site Key
+**Step 2: Create a Turnstile Site Key**
 
 1. In the Cloudflare Dashboard, look at the left sidebar
 2. Find **Turnstile**, click into it
@@ -68,11 +69,11 @@ e.g.,
 
 ---
 
-#### Step 3: Create a Cloudflare Worker (Verification Server)
+**Step 3: Create a Cloudflare Worker (Verification Server)**
 
 A Worker is a small script running on Cloudflare's servers that verifies tokens on your behalf.
 
-##### 3.1 Go to the Workers Page
+**3.1 Go to the Workers Page**
 
 1. Back on the Cloudflare Dashboard
 2. In the left sidebar, find **Workers & Pages**, click into it
@@ -81,7 +82,7 @@ A Worker is a small script running on Cloudflare's servers that verifies tokens 
 5. Give your Worker a name, e.g. `turnstile-verify` (this name appears in the URL)
 6. Click **Deploy**
 
-##### 3.2 Edit the Worker Code
+**3.2 Edit the Worker Code**
 
 1. After deploying, click **Edit code**
 2. Delete all the default code in the editor and replace it with this:
@@ -162,7 +163,7 @@ export default {
 
 3. Click **Save and deploy** (top right)
 
-##### 3.3 Set the Secret Key as an Environment Variable
+**3.3 Set the Secret Key as an Environment Variable**
 
 The code references `env.TURNSTILE_SECRET` — you need to store your Secret Key there:
 
@@ -175,7 +176,7 @@ The code references `env.TURNSTILE_SECRET` — you need to store your Secret Key
 5. Set the type to **Secret** (encrypted storage)
 6. Click **Save and deploy**
 
-##### 3.4 Note Your Worker URL
+**3.4 Note Your Worker URL**
 
 Your Worker URL follows this format:
 
@@ -190,11 +191,11 @@ For example:
 
 ---
 
-#### Step 4: Add Turnstile to Experiment HTML
+**Step 4: Add Turnstile to Experiment HTML**
 
 > This step embeds the Turnstile verification into your jsPsych experiment.
 
-##### A Typical HTML File Structure
+**A Typical HTML File Structure**
 
 A jsPsych experiment HTML roughly looks like this (simplified):
 
@@ -240,15 +241,15 @@ You need to add something in **4 zones**.
 
 ---
 
-##### 4.1 Zone A: Import the Turnstile Script
+**4.1 Zone A: Import the Turnstile Script**
 
-**What to do**: Open your HTML file in VS Code, find the `<script>` tags inside `<head>`, and add this line at the end of them:
+What to do: Open your HTML file in VS Code, find the `<script>` tags inside `<head>`, and add this line at the end of them:
 
 ```html
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 ```
 
-**After adding it** (new line marked with ←):
+After adding it (new line marked with ←):
 
 ```html
 <head>
@@ -263,9 +264,9 @@ You need to add something in **4 zones**.
 
 ---
 
-##### 4.2 Zone B: Add CSS Styles
+**4.2 Zone B: Add CSS Styles**
 
-**What to do**: Find the area between `<style>` and `</style>`, and paste this block **before** `</style>`:
+What to do: Find the area between `<style>` and `</style>`, and paste this block before `</style>`:
 
 ```css
 /* Turnstile verification styles */
@@ -280,16 +281,16 @@ You need to add something in **4 zones**.
 
 ---
 
-##### 4.3 Zone C: Add Configuration Variables
+**4.3 Zone C: Add Configuration Variables**
 
-**What to do**: Find the top of your `<script>` where all the `const xxx = ...` lines are, and add these two lines:
+What to do: Find the top of your `<script>` where all the `const xxx = ...` lines are, and add these two lines:
 
 ```javascript
 const TURNSTILE_SITE_KEY = 'your Site Key here';       // ← replace with the Site Key from Step 2
 const TURNSTILE_WORKER_URL = 'your Worker URL here';   // ← replace with the Worker URL from Step 3
 ```
 
-**After adding them**:
+After adding them:
 
 ```javascript
 const VIDEO_PART1 = 'Friends_S01E01a.mp4';
@@ -300,11 +301,11 @@ const TURNSTILE_WORKER_URL = 'https://turnstile-verify.xxx.workers.dev';       �
 
 ---
 
-##### 4.4 Zone D: Add the Verification Function
+**4.4 Zone D: Add the Verification Function**
 
-**What to do**: Find the space below your config variables and above `var timeline = [];`. If there are already other `function` definitions, put it next to them.
+What to do: Find the space below your config variables and above `var timeline = [];`. If there are already other `function` definitions, put it next to them.
 
-**Paste this entire block as-is**:
+Paste this entire block as-is:
 
 ```javascript
 // ═══════════════════════════════════════════════════
@@ -365,11 +366,11 @@ function initTurnstile() {
 
 ---
 
-##### 4.5 Zone E: Insert the Verification Step into the Timeline
+**4.5 Zone E: Insert the Verification Step into the Timeline**
 
 > Each `timeline.push(...)` adds one step. When a participant opens the experiment, they go through these steps in order. All you're doing here is pushing a verification step into that list.
 
-**What to do**: Find the line `var timeline = [];` and paste this right below it (so verification is the very first thing participants see):
+What to do: Find the line `var timeline = [];` and paste this right below it (so verification is the very first thing participants see):
 
 ```javascript
 // Bot detection
@@ -388,7 +389,7 @@ timeline.push({
 });
 ```
 
-**After adding it**:
+After adding it:
 
 ```javascript
 var timeline = [];
@@ -410,7 +411,7 @@ timeline.push({
 
 ---
 
-##### 4.6 Where It Fits in the Full Timeline
+**4.6 Where It Fits in the Full Timeline**
 
 With verification added, the overall timeline looks something like this:
 
@@ -428,9 +429,9 @@ jsPsych.run(timeline);
 
 ---
 
-#### Step 5: Testing
+**Step 5: Testing**
 
-##### Local Testing
+_Local Testing_
 
 ```bash
 cd your-experiment-folder
@@ -441,7 +442,7 @@ Open `http://localhost:8000/index.html`
 
 > ⚠️ This only works if you added `localhost` as a domain in Step 2.
 
-##### Pavlovia Testing
+_Pavlovia Testing_
 
 1. Push your updated files to Pavlovia:
     ```bash
@@ -454,6 +455,7 @@ Open `http://localhost:8000/index.html`
 3. Open the newly generated link to test
 
 ---
+
 
 ## Psychopy
 ### temp
