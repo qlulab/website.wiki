@@ -8,3 +8,4 @@ There is a very nice gym on the 23rd floor. You need to complete a [fitness trai
 
 ## cleaning service 
 Go to the [service portal](https://www.cityu.edu.hk/its/services-facilities/list-of-services-facilities/s/service-portal-servicenow?c=%7B17C7186C-480F-47D6-B702-45D12CCD3DA8%7D) to order cleaning services for the lab space (e.g., vacuum the floor). 
+- Service Catalog -> Service Request -> Cleaning Services 
